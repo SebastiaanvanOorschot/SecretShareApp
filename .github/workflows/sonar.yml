@@ -44,7 +44,7 @@ jobs:
         working-directory: SecretShareFrontEnd
         run: yarn test
 
-  # Bouwt dezelfde images als Railway, zodat een kapotte Dockerfile hier al
+  # Bouwt dezelfde images als images.yml, zodat een kapotte Dockerfile hier al
   # rood wordt in plaats van pas bij de deploy.
   docker:
     name: Docker images

@@ -15,10 +15,15 @@ Two independently deployed services:
 - **Frontend:** Vue 3 + TypeScript + Vite, Bootstrap Vue Next
 
 ## Deployment
-- **Platform:** Railway
-- **Database:** PostgreSQL hosted on Railway
-- **Trigger:** push to `master` → Railway auto-builds both services from their Dockerfiles
-- **Environment:** API reads `ConnectionStrings__DefaultConnection` from Railway variables
+- **Platform:** self-hosted on a home server (web VM), exposed through a Cloudflare Tunnel. Moved off Railway in December 2026.
+- **Build:** push to `master` → `.github/workflows/images.yml` builds both Dockerfiles on GitHub's runners and pushes them to ghcr.io:
+  - `ghcr.io/sebastiaanvanoorschot/secretshare-api` (`:latest` and `:<commit sha>`)
+  - `ghcr.io/sebastiaanvanoorschot/secretshare-frontend` (`:latest` and `:<commit sha>`)
+- **Deploy:** the web VM pulls those images. The workflow cannot reach the home server, and the server-side deploy config does not live in this repo.
+- **Database:** PostgreSQL on the web VM, in its own `secretshare` database with a non-superuser login.
+- **Environment:** the API reads `ConnectionStrings__DefaultConnection` from the VM's environment. The frontend's API URL is baked in at build time from `SecretShareFrontEnd/.env.production` (`VITE_SECRETSHAREAPI_URL`).
+- **Ports:** both containers listen on 8080; the frontend runs as non-root `nginx-unprivileged`.
+- **Branches:** work happens on `development` (or feature branches); `master` is the default branch, is protected and requires the "Unit tests" check. Merging into `master` triggers a new image build.
 
 ## How it works
 1. User submits a secret → API stores it, returns a unique pickup URL

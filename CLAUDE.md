@@ -17,8 +17,8 @@ Two independently deployed services:
 ## Deployment
 - **Platform:** self-hosted on a home server (web VM), exposed through a Cloudflare Tunnel. Moved off Railway in December 2026.
 - **Build:** push to `master` → `.github/workflows/images.yml` builds both Dockerfiles on GitHub's runners and pushes them to ghcr.io:
-  - `ghcr.io/sebastiaanvanoorschot/secretshare-api` (`:latest` and `:<commit sha>`)
-  - `ghcr.io/sebastiaanvanoorschot/secretshare-frontend` (`:latest` and `:<commit sha>`)
+  - `ghcr.io/vanoorschot-dev/secretshare-api` (`:latest` and `:<commit sha>`)
+  - `ghcr.io/vanoorschot-dev/secretshare-frontend` (`:latest` and `:<commit sha>`)
 - **Deploy:** the web VM pulls those images. The workflow cannot reach the home server, and the server-side deploy config does not live in this repo.
 - **Database:** PostgreSQL on the web VM, in its own `secretshare` database with a non-superuser login.
 - **Environment:** the API reads `ConnectionStrings__DefaultConnection` from the VM's environment. The frontend's API URL is baked in at build time from `SecretShareFrontEnd/.env.production` (`VITE_SECRETSHAREAPI_URL`).

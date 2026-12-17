@@ -42,5 +42,5 @@ jobs:
           push: true
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
-            ghcr.io/sebastiaanvanoorschot/${{ matrix.name }}:latest
-            ghcr.io/sebastiaanvanoorschot/${{ matrix.name }}:${{ github.sha }}
+            ghcr.io/vanoorschot-dev/${{ matrix.name }}:latest
+            ghcr.io/vanoorschot-dev/${{ matrix.name }}:${{ github.sha }}

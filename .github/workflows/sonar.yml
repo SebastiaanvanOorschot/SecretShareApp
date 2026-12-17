@@ -62,6 +62,11 @@ jobs:
 
   sonar:
     name: Analyse
+    # Pull requests from forks (the agents' bot) get no repo secrets, so
+    # SONAR_TOKEN would be empty and the scan would fail. Pushes and pull
+    # requests from branches in this repo still scan; the reviewer guards
+    # the bot's pull requests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
 
     steps:
